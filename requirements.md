@@ -4,3 +4,4 @@
 * [libev](http://software.schmorp.de/pkg/libev.html)
 * [libmpdec](http://www.bytereef.org/mpdecimal/)
 * [jansson](http://www.digip.org/jansson/)
+* libmysqlclient-dev (apt-get install libmysqlclient-dev)
