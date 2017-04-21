@@ -5,3 +5,4 @@
 * [libmpdec](http://www.bytereef.org/mpdecimal/)
 * [jansson](http://www.digip.org/jansson/)
 * libmysqlclient-dev (apt-get install libmysqlclient-dev)
+* [http_parser](https://github.com/nodejs/http-parser)
