@@ -2,7 +2,39 @@
 接口使用基于 HTTP 协议的 [JSON RPC](http://json-rpc.org/) 方案，HTTP 请求方法必须为 POST, URL 为：/ , Content-Type 为：application/json
 
 ## 资金接口
+**资金查询**
+* method: `balance.query
+* params: 
+1. user_id：用户 ID，Integer
+2. asset: 资产名，String
+* result: {"asset": {"available": "amount", "freeze": "amount"}}
+* example: 
+
+```
+"params": [1, "BTC"]
+"result": {"BTC": {"available": "1.10000000","freeze": "9.90000000"}}
+```
+
+**资金变更**
+* method: balance.update
+* params: 
+1. user_id: 用户 ID，Integer
+2. asset: 资产名，String
+3. business: 业务类型，String
+4. business_id: 业务 ID，Integer, 多次相同 user_id, asset, business, business_id 的操作只会成功一次
+5. change: 变化金额，String, 负数表示扣除
+* result: "success"
+* example: 
+
+```
+"params": [1, "BTC", "deposit", 100, "1.2345"]
+"result": "success"
+```
 
 ## 交易接口
 
 ## 行情接口
+
+***
+
+***
