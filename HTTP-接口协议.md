@@ -203,24 +203,98 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 **市场状态**
 * method: `market.status`
 * params:
+1. market: 市场名
+2. period: 周期秒数，Integer, 比如 86400 表示过去 24 小时
 * result:
+
+```
+"result": {
+    "period": 86400,
+    "last": "7000.00",
+    "open": "0",
+    "close": "0",
+    "high": "0",
+    "low": "0",
+    "volume": "0"
+}
+```
 
 **市场深度**
 * method: `market.depth`
 * params:
+1. market：市场名
+2. limit: 数量限制，Integer
 * result:
+
+```
+"result": {
+    "asks": [
+        [
+            "8000.00",
+            "9.6250"
+        ]
+    ],
+    "bids": [
+        [
+            "7000.00",
+            "0.1000"
+        ]
+    ]
+}
+```
 
 **合并市场深度**
 * method: `market.merge_depth`
 * params:
-* result:
+1. market：市场名
+2. limit: 数量限制，Integer
+3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位
+* result: 同 market.depth
 
 **KLine**
 * method: `market.kline`
 * params:
+1. market: 市场
+2. start: 开始时间，Integer
+3. end: 结束时间, Integer
+4. interval: 周期秒数, Integer
 * result:
+
+```
+"result": [
+    [
+        1492358400, 时间
+        "7000.00",  开盘
+        "8000.0",   收盘
+        "8100.00",  最高
+        "6800.00",  最低
+        "1000.00"   成交量
+    ]
+]
+```
 
 **成交历史**
 * method: `market.deals`
 * params:
+1. market:
+2. limit: 数量，不超过 10000
 * result:
+
+```
+"result": [
+    {
+        "id": 5,
+        "time": 1492697636.238869,
+        "type": "sell",
+        "amount": "0.1000",
+        "price": "7000.00"
+    },
+    {
+        "id": 4,
+        "time": 1492697467.1411841,
+        "type": "sell",
+        "amount": "0.1000"
+        "price": "7000.00",
+    }
+}
+```
