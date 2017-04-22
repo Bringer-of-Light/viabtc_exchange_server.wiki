@@ -1,6 +1,18 @@
 ## 接口约定
 接口使用基于 HTTP 协议的 [JSON RPC](http://json-rpc.org/) 方案，HTTP 请求方法必须为 POST, URL 为：/ , Content-Type 为：application/json
 
+**Request**
+* method: 方法，String
+* params: 参数，Array
+* id: Request id, Integer
+
+**Response**
+* result: Json 对象，null 表示失败
+* error: Json 对象，null 表示成功，非 null 表示失败
+1. code: error code
+2. message: error message
+* id:
+
 通用 error code:
 * 1: invalid argument
 * 2: internal error
