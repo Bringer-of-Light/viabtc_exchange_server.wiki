@@ -58,27 +58,63 @@
 * result:
 
 **下市价单**
+* method:
+* params:
+* result:
 
 **查询未成交订单**
+* method:
+* params:
+* result:
 
 **查询已成交订单**
+* method:
+* params:
+* result:
 
 **未成交订单详情**
+* method:
+* params:
+* result:
 
 **成交详情**
+* method:
+* params:
+* result:
 
 **取消订单**
+* method:
+* params:
+* result:
 
 **Order Book**
+* method:
+* params:
+* result:
 
 ## 行情接口
 
 **市场状态**
+* method:
+* params:
+* result:
 
 **市场深度**
+* method:
+* params:
+* result:
 
 **合并市场深度**
+* method:
+* params:
+* result:
 
 **KLine**
+* method:
+* params:
+* result:
 
 **成交历史**
+* method:
+* params:
+* result:
