@@ -2,7 +2,7 @@
 接口使用基于 HTTP 协议的 [JSON RPC](http://json-rpc.org/) 方案，HTTP 请求方法必须为 POST, URL 为：/ , Content-Type 为：application/json
 
 通用 error code:
-* 1： invalid argument
+* 1: invalid argument
 * 2: internal error
 * 3: service unavailable
 
@@ -30,8 +30,8 @@
 5. change: 变化金额，String, 负数表示扣除
 * result: "success"
 * error code:
-1. 10: repeat update
-2. 11: balance not enough
+10. repeat update
+11. balance not enough
 * example: 
 
 ```
