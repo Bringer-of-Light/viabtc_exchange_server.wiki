@@ -53,68 +53,68 @@
 ## 交易接口
 
 **下现价单**
-* method:
+* method: `trade.put_limit`
 * params:
 * result:
 
 **下市价单**
-* method:
+* method: `trade.put_market`
 * params:
 * result:
 
 **查询未成交订单**
-* method:
+* method: `trade.pending_order`
 * params:
 * result:
 
 **查询已成交订单**
-* method:
+* method: `trade.finished_order`
 * params:
 * result:
 
 **未成交订单详情**
-* method:
+* method: `trade.order_detail`
 * params:
 * result:
 
 **成交详情**
-* method:
+* method: `trade.order_deals`
 * params:
 * result:
 
 **取消订单**
-* method:
+* method: `trade.cancel_order`
 * params:
 * result:
 
 **Order Book**
-* method:
+* method: `trade.order_book`
 * params:
 * result:
 
 ## 行情接口
 
 **市场状态**
-* method:
+* method: `market.status`
 * params:
 * result:
 
 **市场深度**
-* method:
+* method: `market.depth·
 * params:
 * result:
 
 **合并市场深度**
-* method:
+* method: `market.merge_depth`
 * params:
 * result:
 
 **KLine**
-* method:
+* method: `market.kline`
 * params:
 * result:
 
 **成交历史**
-* method:
+* method: `market.deals`
 * params:
 * result:
