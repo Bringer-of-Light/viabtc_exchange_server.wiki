@@ -11,7 +11,7 @@
 * error: Json 对象，null 表示成功，非 null 表示失败
 1. code: error code
 2. message: error message
-* id:
+* id: Request id, Integer
 
 通用 error code:
 * 1: invalid argument
