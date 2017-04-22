@@ -3,7 +3,7 @@
 
 ## 资金接口
 **资金查询**
-* method: `balance.query
+* method: `balance.query`
 * params: 
 1. user_id：用户 ID，Integer
 2. asset: 资产名，String
@@ -16,7 +16,7 @@
 ```
 
 **资金变更**
-* method: balance.update
+* method: `balance.update`
 * params: 
 1. user_id: 用户 ID，Integer
 2. asset: 资产名，String
@@ -30,6 +30,17 @@
 "params": [1, "BTC", "deposit", 100, "1.2345"]
 "result": "success"
 ```
+
+**资金历史**
+* method: `balance.history`
+* params: 
+1. user_id: 用户 ID, Integer
+2. asset: 资产名，String
+3. start_time: 起始时间，0 表示不限制，Integer
+4. end_time: 结束时间，0 表示不限制, Integer
+5. offset: 偏移位置，Integer
+6. limit: 数量限制，Integer
+* result: [{"time": timestamp, "business": business, "change": change, "balance"：balance, "detail": detail}...]
 
 ## 交易接口
 
