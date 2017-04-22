@@ -104,7 +104,39 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 **查询未成交订单**
 * method: `trade.pending_order`
 * params:
-* result:
+1. user_id: 用户 ID，Integer
+2. market: 市场名，String
+3. offset: 偏移量，Integer
+4. limit: 限制量，Integer
+* example:
+
+```
+"params": [1, "BTCCNY", 0, 100]"
+"result": {
+    "offset": 0,
+    "limit": 100,
+    "total": 1,
+    "orders": [
+        {
+            "id": 2,
+            "ctime": 1492616173.355293,
+            "mtime": 1492697636.238869,
+            "market": "BTCCNY",
+            "user": 2,
+            "type": 1, // 1: 限价单，2：市价单
+            "side": 2, // 1：卖单，2：买单
+            "amount": "1.0000".
+            "price": "7000.00",
+            "left": "0.1000",
+            "taker_fee": "0.0020",
+            "maker_fee": "0.0010",
+            "deal_money": "6300.0000000000",
+            "deal_stock": "0.9000000000",
+            "deal_fee": "0.0009000000"
+        }
+    ]
+}
+```
 
 **查询已成交订单**
 * method: `trade.finished_order`
