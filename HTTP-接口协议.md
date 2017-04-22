@@ -67,12 +67,39 @@
 **下现价单**
 * method: `trade.put_limit`
 * params:
-* result:
+1. user_id: 用户 ID，Integer
+2. market: 市场名，String
+3. side: 1: 买单, 2: 卖单，Integer
+4. amount: 数量，String
+5. pride: 价格，String 
+6. taker_fee: taker 费率
+7. maker_fee: maker 费率
+* result: success
+* error:
+10. balance not enough
+* example: 
+
+```
+params: [1, "BTCCNY", 1, "10", "8000", "0.002", "0.001"]
+```
 
 **下市价单**
 * method: `trade.put_market`
 * params:
-* result:
+1. user_id: 用户 ID，Integer
+2. market: 市场名，String
+3. side: 1: 买单, 2: 卖单，Integer
+4. amount: 金额，String
+5. taker_fee: taker 费率
+6. maker_fee: maker 费率
+* result: success
+* error:
+10. balance not enough
+* example:
+
+```
+params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
+```
 
 **查询未成交订单**
 * method: `trade.pending_order`
