@@ -100,7 +100,7 @@
 * result:
 
 **市场深度**
-* method: `market.depth·
+* method: `market.depth`
 * params:
 * result:
 
