@@ -17,6 +17,8 @@
 * 1: invalid argument
 * 2: internal error
 * 3: service unavailable
+* 4: method not found
+* 5: service timeout
 
 ## 资金接口
 **资金查询**
