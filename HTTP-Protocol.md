@@ -246,7 +246,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 ```
 
 **合并市场深度**
-* method: `market.merge_depth`
+* method: `market.depth_merge`
 * params:
 1. market：市场名
 2. limit: 数量限制，Integer
