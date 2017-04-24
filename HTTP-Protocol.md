@@ -135,7 +135,6 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
             "side": 2, // 1：卖单，2：买单
             "amount": "1.0000".
             "price": "7000.00",
-            "left": "0.1000",
             "taker_fee": "0.0020",
             "maker_fee": "0.0010",
             "deal_money": "6300.0000000000",
@@ -158,7 +157,13 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 * result:
 
 **未成交订单详情**
-* method: `trade.order_detail`
+* method: `trade.pending_order_detail`
+* params:
+1. order_id: 订单ID，Interger
+* result:
+
+**已成交订单详情**
+* method: `trade.finished_order_detail`
 * params:
 1. order_id: 订单ID，Interger
 * result:
