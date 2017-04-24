@@ -165,8 +165,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 **成交详情**
 * method: `trade.order_deals`
 * params:
-1. market:
-2. order_id: 订单ID, Integer
+1. order_id: 订单ID, Integer
 * result:
 * example:
 
