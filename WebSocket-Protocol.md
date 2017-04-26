@@ -4,7 +4,7 @@
 
 ## 认证
 
-* method: `connection.authentication`
+* method: `connection.auth`
 
 ## 行情接口
 
