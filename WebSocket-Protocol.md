@@ -1,1 +1,51 @@
-WebSocket
+## 接口约定
+
+接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
+
+## 认证
+
+* method: `connection.authentication`
+
+## 行情接口
+
+**行情查询**
+* method: `kline.query`
+
+**行情订阅**
+* method: `kline.subscribe`
+
+**行情推送
+* method: `kline.update`
+
+## 深度接口
+
+**深度查询**
+* method: `depth.query`
+
+**深度订阅**
+* method: `depth.subscribe`
+
+**深度推送**
+* method: `depth.update`
+
+## 订单接口
+
+**订单查询**
+* method: `order.query`
+
+**订单订阅**
+* method: `order.subscribe`
+
+**订单推送
+* method: `order.update`
+
+## 资产接口
+
+**资产查询**
+* method: `asset.query`
+
+**资产订阅**
+* method: `asset.subscribe`
+
+**资产推送**
+* method: `asset.update`
