@@ -14,7 +14,7 @@
 **行情订阅**
 * method: `kline.subscribe`
 
-**行情推送
+**行情推送**
 * method: `kline.update`
 
 ## 深度接口
@@ -36,7 +36,7 @@
 **订单订阅**
 * method: `order.subscribe`
 
-**订单推送
+**订单推送**
 * method: `order.update`
 
 ## 资产接口
