@@ -2,7 +2,7 @@
 
 接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
 
-## 认证
+## 认证接口
 
 * method: `connection.auth`
 
@@ -28,7 +28,7 @@
 **深度推送**
 * method: `depth.update`
 
-## 订单接口
+## 订单接口 （连接需认证）
 
 **订单查询**
 * method: `order.query`
@@ -39,7 +39,7 @@
 **订单推送**
 * method: `order.update`
 
-## 资产接口
+## 资产接口 （连接需认证）
 
 **资产查询**
 * method: `asset.query`
