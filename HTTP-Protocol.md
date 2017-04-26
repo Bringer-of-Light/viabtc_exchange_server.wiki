@@ -29,9 +29,8 @@ Server 不做缓存，请调用方做好数据缓存
 ## 资金接口
 **资金查询**
 * method: `balance.query`
-* params: 
+* params: 不固定参数，第一个参数为用户ID，后面为资产名列表，如果列表为空，则返回用户所有资产情况
 1. user_id：用户 ID，Integer
-2. asset: 资产名，String
 * result: {"asset": {"available": "amount", "freeze": "amount"}}
 * example: 
 
