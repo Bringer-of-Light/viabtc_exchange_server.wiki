@@ -2,9 +2,13 @@
 
 接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
 
-## 认证接口
+## 系统接口
 
-* method: `connection.auth`
+**系统时间**
+* method: `server.time`
+
+**身份认证**
+* method: `server.auth`
 
 ## 行情接口
 
