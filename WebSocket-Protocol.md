@@ -25,6 +25,7 @@
 * 3: service unavailable
 * 4: method not found
 * 5: service timeout
+* 6: require authentication
 
 ## 系统接口
 
