@@ -37,6 +37,12 @@
 
 ## 订单接口 （连接需认证）
 
+**下限价单**
+* method: `order.put_limit`
+
+**下市价单**
+* method: `order_put_market`
+
 **订单查询**
 * method: `order.query`
 
