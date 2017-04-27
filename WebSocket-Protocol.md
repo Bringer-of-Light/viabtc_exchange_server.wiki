@@ -36,6 +36,8 @@
 
 **身份认证**
 * method: `server.auth`
+* params:
+1. token: 认证信息
 
 ## 行情接口
 
