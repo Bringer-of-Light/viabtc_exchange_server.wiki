@@ -2,6 +2,30 @@
 
 接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
 
+**Request**
+* method: 方法，String
+* params: 参数，Array
+* id: Request id, Integer
+
+**Response**
+* result: Json 对象，null 表示失败
+* error: Json 对象，null 表示成功，非 null 表示失败
+1. code: error code
+2. message: error message
+* id: Request id, Integer
+
+**Notify**
+* method: 方法，String
+* params: 参数，Array
+* id: Null
+
+通用 error code:
+* 1: invalid argument
+* 2: internal error
+* 3: service unavailable
+* 4: method not found
+* 5: service timeout
+
 ## 系统接口
 
 **系统时间**
