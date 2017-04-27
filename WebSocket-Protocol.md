@@ -6,6 +6,9 @@
 
 **系统时间**
 * method: `server.time`
+* params: 无
+* result: 时间戳，Integer
+* example: `{"error": null, "result": 1493285895, "id": 1000}`
 
 **身份认证**
 * method: `server.auth`
