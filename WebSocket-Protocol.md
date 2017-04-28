@@ -44,6 +44,25 @@
 
 **行情查询**
 * method: `kline.query`
+* params: 
+1. market: 市场名
+2. start: 开始时间，Integer
+3. end: 结束时间, Integer
+4. interval: 周期秒数, Integer
+* result:
+
+```
+"result": [
+    [
+        1492358400, 时间
+        "7000.00",  开盘
+        "8000.0",   收盘
+        "8100.00",  最高
+        "6800.00",  最低
+        "1000.00"   成交量
+    ]
+]
+```
 
 **行情订阅**
 * method: `kline.subscribe`
@@ -55,6 +74,27 @@
 
 **深度查询**
 * method: `depth.query`
+* params:
+1. market：市场名
+2. limit: 数量限制，Integer
+3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位，"0" 表示无间隔
+
+```
+"result": {
+    "asks": [
+        [
+            "8000.00",
+            "9.6250"
+        ]
+    ],
+    "bids": [
+        [
+            "7000.00",
+            "0.1000"
+        ]
+    ]
+}
+```
 
 **深度订阅**
 * method: `depth.subscribe`
@@ -66,12 +106,25 @@
 
 **下限价单**
 * method: `order.put_limit`
+* params:
+1. market: 市场名，String
+2. side: 1: 买单, 2: 卖单，Integer
+3. amount: 数量，String
+4. pride: 价格，String 
 
 **下市价单**
 * method: `order_put_market`
+* params:
+1. market: 市场名，String
+2. side: 1: 买单, 2: 卖单，Integer
+3. amount: 数量或金额，String
 
-**订单查询**
+**未成交订单查询**
 * method: `order.query`
+* params:
+1. market: 市场名，String
+2. offset: 偏移量，Integer
+3. limit: 限制量，Integer
 
 **订单订阅**
 * method: `order.subscribe`
@@ -83,6 +136,12 @@
 
 **资产查询**
 * method: `asset.query`
+* params: 资产列表，为空表示查询所有
+* result:
+
+```
+{"BTC": {"available": "1.10000000","freeze": "9.90000000"}}
+```
 
 **资产订阅**
 * method: `asset.subscribe`
