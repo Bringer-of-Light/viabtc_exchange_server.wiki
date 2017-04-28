@@ -97,7 +97,7 @@
 **最新成交价推送**
 * method: `price.update`
 
-## 最新成交
+## 成交接口
 
 **获取最新成交列表**
 * method: `deals.query`
