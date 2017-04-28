@@ -68,7 +68,23 @@ Server 不做缓存，请调用方做好数据缓存
 4. end_time: 结束时间，0 表示不限制, Integer
 5. offset: 偏移位置，Integer
 6. limit: 数量限制，Integer
-* result: [{"time": timestamp, "business": business, "change": change, "balance"：balance, "detail": detail}...]
+* result:
+```
+{
+    "total":
+    "offset":
+    "limit":
+    "records": [
+        {
+            "time": timestamp,
+            "business": business,
+            "change": change,
+            "balance"：balance,
+            "detail": detail
+        }
+        ...
+    ]
+```
 
 ## 交易接口
 
