@@ -189,21 +189,28 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 * method: `trade.order_deals`
 * params:
 1. order_id: 订单ID, Integer
+2. offset
+3. limit
 * result:
 * example:
 
 ```
-"result": [
-    {
-        "time": 时间戳
-        "amount": 数量
-        "price": 价格
-        "deal": 成交金额
-        "fee": 费用
-        "deal_order_id": 对手交易 ID
-        "role": 角色，1：Maker, 2: Taker
-    }
-]
+"result": {
+    "offset":
+    "limit":
+    "total":
+    "records": [
+        {
+            "time": 时间戳
+            "amount": 数量
+            "price": 价格
+            "deal": 成交金额
+            "fee": 费用
+            "deal_order_id": 对手交易 ID
+            "role": 角色，1：Maker, 2: Taker
+        }
+    ...
+    ]
 ```
 
 **取消订单**
