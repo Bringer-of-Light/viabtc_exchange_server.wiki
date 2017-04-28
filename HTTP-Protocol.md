@@ -47,6 +47,7 @@ Server 不做缓存，请调用方做好数据缓存
 3. business: 业务类型，String
 4. business_id: 业务 ID，Integer, 多次相同 user_id, asset, business, business_id 的操作只会成功一次
 5. change: 变化金额，String, 负数表示扣除
+6. detail: Json 对象，附带信息
 * result: "success"
 * error code:
 10. repeat update
