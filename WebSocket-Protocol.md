@@ -1,6 +1,6 @@
 ## 接口约定
 
-接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
+接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.同一连接多次订阅同类型的消息会取消上一次的订阅。
 
 **Request**
 * method: 方法，String
@@ -85,6 +85,28 @@
         "1000.00"   成交量
     ]
 ```
+
+## 价格接口
+
+**获取最新成交价**
+* method: `price.query`
+
+**最新成交价订阅**
+* method: `price.subscribe`
+
+**最新成交价推送**
+* method: `price.update`
+
+## 最新成交
+
+**获取最新成交列表**
+* method: `deals.query`
+
+**最新成交列表订阅**
+* method: `deals.subscribe`
+
+**最新成交列表更新**
+* method: `deals.update`
 
 ## 深度接口
 
