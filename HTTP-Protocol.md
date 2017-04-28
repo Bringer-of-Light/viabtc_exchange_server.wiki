@@ -78,6 +78,7 @@ Server 不做缓存，请调用方做好数据缓存
     "records": [
         {
             "time": timestamp,
+            "asset": asset,
             "business": business,
             "change": change,
             "balance"：balance,
