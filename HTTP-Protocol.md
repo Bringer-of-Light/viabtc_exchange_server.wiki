@@ -261,6 +261,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 * params:
 1. market：市场名
 2. limit: 数量限制，Integer
+3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位, "0" 表示无间隔
 * result:
 
 ```
@@ -279,14 +280,6 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
     ]
 }
 ```
-
-**合并市场深度**
-* method: `market.depth_merge`
-* params:
-1. market：市场名
-2. limit: 数量限制，Integer
-3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位
-* result: 同 market.depth
 
 **KLine**
 * method: `market.kline`
