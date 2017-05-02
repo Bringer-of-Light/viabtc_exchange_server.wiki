@@ -183,6 +183,11 @@
 
 **资产订阅**
 * method: `asset.subscribe`
+* params: 资产列表，不可为空
 
 **资产推送**
 * method: `asset.update`
+* params: 
+```
+[{"BTC: {"available": "1.10000000","freeze": "9.90000000"}, "CNY": {}}]
+```
