@@ -1,6 +1,6 @@
 ## 接口约定
 
-接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.同一连接多次订阅同类型的消息会取消上一次的订阅。
+接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案.
 
 **Request**
 * method: 方法，String
