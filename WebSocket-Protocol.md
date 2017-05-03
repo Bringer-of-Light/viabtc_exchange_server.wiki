@@ -101,12 +101,17 @@
 
 **获取最新成交列表**
 * method: `deals.query`
+* params:
+1. market：市场
+2. limit：限制数量
+3. last_id: 上次返回结果的最大 ID
 
 **最新成交列表订阅**
 * method: `deals.subscribe`
 
 **最新成交列表更新**
 * method: `deals.update`
+* params: 市场列表
 
 ## 深度接口
 
@@ -188,7 +193,7 @@
 
 **资产订阅**
 * method: `asset.subscribe`
-* params: 资产列表，不可为空
+* params: 资产列表
 
 **资产推送**
 * method: `asset.update`
