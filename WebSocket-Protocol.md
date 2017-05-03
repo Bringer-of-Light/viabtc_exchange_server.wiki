@@ -163,12 +163,17 @@
 1. market: 市场名，String
 2. offset: 偏移量，Integer
 3. limit: 限制量，Integer
+* result: 参见 HTTP protocol
 
 **订单订阅**
 * method: `order.subscribe`
+* params: 市场列表
 
 **订单推送**
 * method: `order.update`
+* params:
+1. event: 事件类型，String, put/update/finish
+2. order: 订单详情，Object，参见 HTTP protocol
 
 ## 资产接口 （连接需认证）
 
