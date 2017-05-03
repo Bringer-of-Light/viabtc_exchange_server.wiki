@@ -172,7 +172,7 @@
 **订单推送**
 * method: `order.update`
 * params:
-1. event: 事件类型，String, put/update/finish
+1. event: 事件类型，Integer, 1: PUT, 2: UPDATE, 3: FINISH
 2. order: 订单详情，Object，参见 HTTP protocol
 
 ## 资产接口 （连接需认证）
