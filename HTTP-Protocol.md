@@ -308,6 +308,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 * params:
 1. market:
 2. limit: 数量，不超过 10000
+3. last_id: id 限制
 * result:
 
 ```
