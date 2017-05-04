@@ -92,26 +92,17 @@
 * method: `price.query`
 * params:
 1. market: String, 市场名
-2. period: Integer, 周期
-* result:
-
-```
-{
-    "period": 86400,
-    "last": "7000.00",
-    "open": "6000.00",
-    "close": "7000.00",
-    "high": "8000.00",
-    "low": "5000.00",
-    "volume": "1000.00"
-}
-```
+* result: String, 价格
 
 **最新成交价订阅**
 * method: `price.subscribe`
+* params: 市场列表
 
 **最新成交价推送**
 * method: `price.update`
+* params:
+1. market: String
+2. price: String
 
 ## 成交接口
 
@@ -124,10 +115,13 @@
 
 **最新成交列表订阅**
 * method: `deals.subscribe`
+* params: 市场列表
 
 **最新成交列表更新**
 * method: `deals.update`
-* params: 市场列表
+* params: 
+1. 市场名
+2. 交易列表
 
 ## 深度接口
 
