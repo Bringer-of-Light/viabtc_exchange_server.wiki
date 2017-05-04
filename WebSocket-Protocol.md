@@ -90,6 +90,22 @@
 
 **获取最新成交价**
 * method: `price.query`
+* params:
+1. market: String, 市场名
+2. period: Integer, 周期
+* result:
+
+```
+{
+    "period": 86400,
+    "last": "7000.00",
+    "open": "6000.00",
+    "close": "7000.00",
+    "high": "8000.00",
+    "low": "5000.00",
+    "volume": "1000.00"
+}
+```
 
 **最新成交价订阅**
 * method: `price.subscribe`
