@@ -172,6 +172,12 @@
 2. side: 1: 买单, 2: 卖单，Integer
 3. amount: 数量或金额，String
 
+**取消订单**
+* method: `order.cancel`
+* params:
+1. market：市场
+2. order_id： 订单ID
+
 **未成交订单查询**
 * method: `order.query`
 * params:
@@ -179,6 +185,15 @@
 2. offset: 偏移量，Integer
 3. limit: 限制量，Integer
 * result: 参见 HTTP protocol
+
+**已成交订单查询**
+* method: `order.history`
+* params:
+1. market: 市场名，String
+2. start_time: 起始时间，0 表示不限制，Integer
+3. end_time: 结束时间，0 表示不限制, Integer
+4. offset: 偏移量，Integer
+5. limit: 限制量，Integer
 
 **订单订阅**
 * method: `order.subscribe`
@@ -200,6 +215,16 @@
 ```
 {"BTC": {"available": "1.10000000","freeze": "9.90000000"}}
 ```
+
+**资产历史**
+* method: `asset.history`
+* params:
+1. asset: 资产名，可以为空
+2. business: 业务，可以为空
+3. start_time: 起始时间，0 表示不限制，Integer
+4. end_time: 结束时间，0 表示不限制, Integer
+5. offset: 偏移位置，Integer
+6. limit: 数量限制，Integer
 
 **资产订阅**
 * method: `asset.subscribe`
