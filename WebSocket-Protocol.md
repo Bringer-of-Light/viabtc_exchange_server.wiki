@@ -154,6 +154,10 @@
 
 **深度订阅**
 * method: `depth.subscribe`
+* params:
+1. market
+2. limit
+3. interval
 
 **深度推送**
 * method: `depth.update`
