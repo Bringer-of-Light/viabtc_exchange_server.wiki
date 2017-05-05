@@ -161,6 +161,8 @@
 
 **深度推送**
 * method: `depth.update`
+* params:
+1. 同 depth.query 只返回与上次结果不同的地方。amount == 0 表示删除。
 
 ## 订单接口 （连接需认证）
 
