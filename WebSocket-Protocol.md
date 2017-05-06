@@ -38,7 +38,8 @@
 **身份认证**
 * method: `server.auth`
 * params:
-1. token
+1. token: String
+2. source: String, 来源，比如 "web", 客户端需要带上版本号
 
 ## 行情接口
 
