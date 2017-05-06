@@ -39,7 +39,7 @@
 * method: `server.auth`
 * params:
 1. token: String
-2. source: String, 来源，比如 "web", 客户端需要带上版本号
+2. source: String, 来源，比如 "web", 客户端需要带上版本号，最长不超过30个字节
 
 ## 行情接口
 
