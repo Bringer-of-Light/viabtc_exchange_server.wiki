@@ -1,2 +1,3 @@
 * CNY
 * BTC
+* ETH
