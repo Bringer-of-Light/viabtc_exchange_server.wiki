@@ -180,7 +180,8 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 **未成交订单详情**
 * method: `trade.pending_order_detail`
 * params:
-1. order_id: 订单ID，Interger
+1. market:
+2. order_id: 订单ID，Interger
 * result:
 
 **已成交订单详情**
