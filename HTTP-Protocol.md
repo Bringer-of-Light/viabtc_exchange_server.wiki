@@ -167,7 +167,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
     ]
 ```
 
-**Order Book**
+**订单列表**
 * method: `order.book`
 * params:
 1. market:
@@ -265,46 +265,11 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 
 ## 行情接口
 
-**市场状态**
-* method: `market.status`
+**市场价格**
+* method: `market.last`
 * params:
-1. market: 市场名
-2. period: 周期秒数，Integer, 比如 86400 表示过去 24 小时
-* result:
-
-```
-"result": {
-    "period": 86400,
-    "last": "7000.00",
-    "open": "0",
-    "close": "0",
-    "high": "0",
-    "low": "0",
-    "volume": "0"
-}
-```
-
-**KLine**
-* method: `market.kline`
-* params:
-1. market: 市场
-2. start: 开始时间，Integer
-3. end: 结束时间, Integer
-4. interval: 周期秒数, Integer
-* result:
-
-```
-"result": [
-    [
-        1492358400, 时间
-        "7000.00",  开盘
-        "8000.0",   收盘
-        "8100.00",  最高
-        "6800.00",  最低
-        "1000.00"   成交量
-    ]
-]
-```
+1. market
+* result: "price" 
 
 **成交历史**
 * method: `market.deals`
@@ -330,5 +295,46 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
         "amount": "0.1000"
         "price": "7000.00",
     }
+}
+```
+
+**KLine**
+* method: `market.kline`
+* params:
+1. market: 市场
+2. start: 开始时间，Integer
+3. end: 结束时间, Integer
+4. interval: 周期秒数, Integer
+* result:
+
+```
+"result": [
+    [
+        1492358400, 时间
+        "7000.00",  开盘
+        "8000.0",   收盘
+        "8100.00",  最高
+        "6800.00",  最低
+        "1000.00"   成交量
+    ]
+]
+```
+
+**市场状态**
+* method: `market.status`
+* params:
+1. market: 市场名
+2. period: 周期秒数，Integer, 比如 86400 表示过去 24 小时
+* result:
+
+```
+"result": {
+    "period": 86400,
+    "last": "7000.00",
+    "open": "0",
+    "close": "0",
+    "high": "0",
+    "low": "0",
+    "volume": "0"
 }
 ```
