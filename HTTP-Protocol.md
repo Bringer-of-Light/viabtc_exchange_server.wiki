@@ -91,7 +91,7 @@ Server 不做缓存，请调用方做好数据缓存
 ## 交易接口
 
 **下现价单**
-* method: `trade.put_limit`
+* method: `order.put_limit`
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
@@ -111,7 +111,7 @@ params: [1, "BTCCNY", 1, "10", "8000", "0.002", "0.001"]
 ```
 
 **下市价单**
-* method: `trade.put_market`
+* method: `order.put_market`
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
@@ -129,7 +129,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 ```
 
 **查询未成交订单**
-* method: `trade.pending_order`
+* method: `order.pending`
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
@@ -166,8 +166,15 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 }
 ```
 
+**未成交订单详情**
+* method: `order.pending_detail`
+* params:
+1. market:
+2. order_id: 订单ID，Interger
+* result:
+
 **查询已成交订单**
-* method: `trade.finished_order`
+* method: `order.finished`
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
@@ -177,21 +184,14 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 6. limit: 限制量，Integer
 * result:
 
-**未成交订单详情**
-* method: `trade.pending_order_detail`
-* params:
-1. market:
-2. order_id: 订单ID，Interger
-* result:
-
 **已成交订单详情**
-* method: `trade.finished_order_detail`
+* method: `order.finished_detail`
 * params:
 1. order_id: 订单ID，Interger
 * result:
 
 **成交详情**
-* method: `trade.order_deals`
+* method: `order.deals`
 * params:
 1. order_id: 订单ID, Integer
 2. offset
@@ -219,7 +219,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 ```
 
 **取消订单**
-* method: `trade.cancel_order`
+* method: `order.cancel`
 * params:
 1. user_id: 用户ID
 2. market：市场
@@ -230,7 +230,7 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 11. user not match
 
 **Order Book**
-* method: `trade.order_book`
+* method: `order.book`
 * params:
 1. market:
 2. side: 方向，1：卖单，2：买单
@@ -238,29 +238,8 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 4. limit:
 * result:
 
-## 行情接口
-
-**市场状态**
-* method: `market.status`
-* params:
-1. market: 市场名
-2. period: 周期秒数，Integer, 比如 86400 表示过去 24 小时
-* result:
-
-```
-"result": {
-    "period": 86400,
-    "last": "7000.00",
-    "open": "0",
-    "close": "0",
-    "high": "0",
-    "low": "0",
-    "volume": "0"
-}
-```
-
-**市场深度**
-* method: `market.depth`
+**订单深度**
+* method: `order.depth`
 * params:
 1. market：市场名
 2. limit: 数量限制，Integer
@@ -281,6 +260,27 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
             "0.1000"
         ]
     ]
+}
+```
+
+## 行情接口
+
+**市场状态**
+* method: `market.status`
+* params:
+1. market: 市场名
+2. period: 周期秒数，Integer, 比如 86400 表示过去 24 小时
+* result:
+
+```
+"result": {
+    "period": 86400,
+    "last": "7000.00",
+    "open": "0",
+    "close": "0",
+    "high": "0",
+    "low": "0",
+    "volume": "0"
 }
 ```
 
