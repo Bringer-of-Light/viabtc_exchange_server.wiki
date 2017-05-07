@@ -128,6 +128,79 @@ params: [1, "BTCCNY", 1, "10", "8000", "0.002", "0.001"]
 params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 ```
 
+**取消订单**
+* method: `order.cancel`
+* params:
+1. user_id: 用户ID
+2. market：市场
+3. order_id： 订单ID
+* result: success
+* error:
+10. order not found
+11. user not match
+
+**成交详情**
+* method: `order.deals`
+* params:
+1. order_id: 订单ID, Integer
+2. offset
+3. limit
+* result:
+* example:
+
+```
+"result": {
+    "offset":
+    "limit":
+    "total":
+    "records": [
+        {
+            "time": 时间戳
+            "amount": 数量
+            "price": 价格
+            "deal": 成交金额
+            "fee": 费用
+            "deal_order_id": 对手交易 ID
+            "role": 角色，1：Maker, 2: Taker
+        }
+    ...
+    ]
+```
+
+**Order Book**
+* method: `order.book`
+* params:
+1. market:
+2. side: 方向，1：卖单，2：买单
+3. offset:
+4. limit:
+* result:
+
+**订单深度**
+* method: `order.depth`
+* params:
+1. market：市场名
+2. limit: 数量限制，Integer
+3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位, "0" 表示无间隔
+* result:
+
+```
+"result": {
+    "asks": [
+        [
+            "8000.00",
+            "9.6250"
+        ]
+    ],
+    "bids": [
+        [
+            "7000.00",
+            "0.1000"
+        ]
+    ]
+}
+```
+
 **查询未成交订单**
 * method: `order.pending`
 * params:
@@ -189,79 +262,6 @@ params: '[1, "BTCCNY", 1, "10","0.002", "0.001"]'
 * params:
 1. order_id: 订单ID，Interger
 * result:
-
-**成交详情**
-* method: `order.deals`
-* params:
-1. order_id: 订单ID, Integer
-2. offset
-3. limit
-* result:
-* example:
-
-```
-"result": {
-    "offset":
-    "limit":
-    "total":
-    "records": [
-        {
-            "time": 时间戳
-            "amount": 数量
-            "price": 价格
-            "deal": 成交金额
-            "fee": 费用
-            "deal_order_id": 对手交易 ID
-            "role": 角色，1：Maker, 2: Taker
-        }
-    ...
-    ]
-```
-
-**取消订单**
-* method: `order.cancel`
-* params:
-1. user_id: 用户ID
-2. market：市场
-3. order_id： 订单ID
-* result: success
-* error:
-10. order not found
-11. user not match
-
-**Order Book**
-* method: `order.book`
-* params:
-1. market:
-2. side: 方向，1：卖单，2：买单
-3. offset:
-4. limit:
-* result:
-
-**订单深度**
-* method: `order.depth`
-* params:
-1. market：市场名
-2. limit: 数量限制，Integer
-3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位, "0" 表示无间隔
-* result:
-
-```
-"result": {
-    "asks": [
-        [
-            "8000.00",
-            "9.6250"
-        ]
-    ],
-    "bids": [
-        [
-            "7000.00",
-            "0.1000"
-        ]
-    ]
-}
-```
 
 ## 行情接口
 
