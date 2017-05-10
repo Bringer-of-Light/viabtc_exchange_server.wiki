@@ -172,7 +172,7 @@
 * method: `order.put_limit`
 * params:
 1. market: 市场名，String
-2. side: 1: 买单, 2: 卖单，Integer
+2. side: 1: 卖单, 2: 买单，Integer
 3. amount: 数量，String
 4. pride: 价格，String 
 
@@ -180,7 +180,7 @@
 * method: `order_put_market`
 * params:
 1. market: 市场名，String
-2. side: 1: 买单, 2: 卖单，Integer
+2. side: 1: 卖单, 2: 买单，Integer
 3. amount: 数量或金额，String
 
 **取消订单**
