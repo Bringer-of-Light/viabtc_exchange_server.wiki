@@ -95,7 +95,7 @@ Server 不做缓存，请调用方做好数据缓存
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
-3. side: 1: 买单, 2: 卖单，Integer
+3. side: 1: 卖单, 2: 买单，Integer
 4. amount: 数量，String
 5. pride: 价格，String 
 6. taker_fee_rate: String, taker 费率
@@ -115,7 +115,7 @@ params: [1, "BTCCNY", 1, "10", "8000", "0.002", "0.001"]
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
-3. side: 1: 买单, 2: 卖单，Integer
+3. side: 1: 卖单, 2: 买单，Integer
 4. amount: 数量或金额，String
 5. taker_fee_rate: taker 费率
 6. source: String, 来源，最长不超过30个字节
