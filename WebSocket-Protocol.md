@@ -261,8 +261,12 @@
 	* string,今日最高
  	* string,今日最低
  	* string,今日涨幅
- 	* string,24H涨幅
-
+ 	* string,24H成交量
+ 	
+ 	result example:
+ 	```json
+ 	{ "error": null, "id": 1,"result": ["8000","1", "8001","7999", "-1.2%","B4,500"]}
+ 	```
 **最新成交价订阅**
 * method: `price-ex.subscribe`
 * params: 市场列表
@@ -277,4 +281,9 @@
 	* string,今日最高
  	* string,今日最低
  	* string,今日涨幅
- 	* string,24H涨幅
+ 	* string,24H成交量
+	result example:
+	
+ 	```json
+ 	{ "error": null, "id": 1,"result": ["BTCCNY","8000","1", "8001","7999", "-1.2%","B4,500"]}
+  ```
