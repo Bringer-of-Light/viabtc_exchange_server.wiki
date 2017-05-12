@@ -247,3 +247,34 @@
 ```
 [{"BTC: {"available": "1.10000000","freeze": "9.90000000"}, "CNY": {}}]
 ```
+
+
+## 价格接口(ios/android扩展)
+
+**获取最新成交价**
+* method: `price-ex.query`
+* params:
+	* market: String, 市场名
+* result: 
+	* string, 价格
+	* string,涨跌状态("1":涨,"2":跌)
+	* string,今日最高
+ 	* string,今日最低
+ 	* string,今日涨幅
+ 	* string,24H涨幅
+
+**最新成交价订阅**
+* method: `price-ex.subscribe`
+* params: 市场列表
+
+
+**最新成交价推送**
+* method: `price-ex.update`
+* params:
+	* string:market
+	* string, 价格
+	* string,涨跌状态("1":涨,"2":跌)
+	* string,今日最高
+ 	* string,今日最低
+ 	* string,今日涨幅
+ 	* string,24H涨幅
