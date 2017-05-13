@@ -228,7 +228,7 @@
 ```
 
 
-## 价格接口(ios/android扩展)
+## 价格接口(扩展)
 
 **获取最新成交价**
 * method: `price-ex.query`
