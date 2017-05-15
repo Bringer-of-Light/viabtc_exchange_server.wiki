@@ -261,6 +261,7 @@
  	* string,今日最低
  	* string,今日涨幅
  	* string,24H成交量
+        * string,涨跌幅(相对于今开)
 	result example:
 	
  	```json
