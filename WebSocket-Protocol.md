@@ -72,10 +72,6 @@
 1. market
 2. interval
 
-**取消订阅**
-* method: `kline.unsubscribe`
-* params: 无
-
 **行情推送**
 * method: `kline.update`
 * params:
@@ -93,6 +89,10 @@
     ...
 ]
 ```
+
+**取消订阅**
+* method: `kline.unsubscribe`
+* params: 无
 
 ## 价格接口
 
