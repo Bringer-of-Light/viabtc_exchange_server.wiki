@@ -72,6 +72,10 @@
 1. market
 2. interval
 
+**取消订阅**
+* method: `kline.unsubscribe`
+* params: 无
+
 **行情推送**
 * method: `kline.update`
 * params:
@@ -108,6 +112,10 @@
 1. market: String
 2. price: String
 
+**取消订阅**
+* method: `price.unsubscribe`
+* params: 无
+
 ## 今日市场状态接口
 
 **获取今日市场状态**
@@ -136,6 +144,10 @@
 1. market:
 2. result: 同 query 
 
+**取消订阅**
+* method: `today.unsubscribe`
+* params: 无
+
 ## 成交接口
 
 **获取最新成交列表**
@@ -154,6 +166,10 @@
 * params: 
 1. 市场名
 2. 交易列表
+
+**取消订阅**
+* method: `deals.unsubscribe`
+* params: 无
 
 ## 深度接口
 
@@ -194,28 +210,11 @@
 1. clean: Boolean, true: 表示是完整的结果，false: 表示是上次返回更新的结果。
 2. 同 depth.query，只返回与上次结果不同的地方，asks 或 bids 可能不存在。amount == 0 表示删除。
 
+**取消订阅**
+* method: `depth.unsubscribe`
+* params: 无
+
 ## 订单接口 （连接需认证）
-
-**下限价单**
-* method: `order.put_limit`
-* params:
-1. market: 市场名，String
-2. side: 1: 卖单, 2: 买单，Integer
-3. amount: 数量，String
-4. pride: 价格，String 
-
-**下市价单**
-* method: `order_put_market`
-* params:
-1. market: 市场名，String
-2. side: 1: 卖单, 2: 买单，Integer
-3. amount: 数量或金额，String
-
-**取消订单**
-* method: `order.cancel`
-* params:
-1. market：市场
-2. order_id： 订单ID
 
 **未成交订单查询**
 * method: `order.query`
@@ -243,6 +242,10 @@
 * params:
 1. event: 事件类型，Integer, 1: PUT, 2: UPDATE, 3: FINISH
 2. order: 订单详情，Object，参见 HTTP protocol
+
+**取消订阅**
+* method: `order.unsubscribe`
+* params: 无
 
 ## 资产接口 （连接需认证）
 
@@ -276,3 +279,6 @@
 [{"BTC: {"available": "1.10000000","freeze": "9.90000000"}, "CNY": {}}]
 ```
 
+**取消订阅**
+* method: `asset.unsubscribe`
+* params: 无
