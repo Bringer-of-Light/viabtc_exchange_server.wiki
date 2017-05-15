@@ -338,3 +338,19 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
     "volume": "0"
 }
 ```
+
+**今日市场状态**
+* method: `market.status_today`
+* params:
+1. market: 市场名
+* result:
+
+```
+{
+    "open": 今日开盘
+    "last": 最新价格
+    "high": 最高价格
+    "low":  最低价格
+    "volume": 24小时成交量
+}
+```
