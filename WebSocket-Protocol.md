@@ -108,6 +108,34 @@
 1. market: String
 2. price: String
 
+## 今日市场状态接口
+
+**获取今日市场状态**
+* method: `today.query`
+* params:
+1. market: 市场名
+* result: 
+
+```
+{
+    "open": 今日开盘
+    "last": 最新价格
+    "high": 最高价格
+    "low":  最低价格
+    "volume": 24小时成交量
+}
+```
+
+**市场状态订阅**
+* method: `today.subscribe`
+* params: 市场列表
+
+**市场状态推送**
+* method: `today.update`
+* params:
+1. market:
+2. result: 同 query 
+
 ## 成交接口
 
 **获取最新成交列表**
@@ -214,11 +242,6 @@
 * method: `order.update`
 * params:
 1. event: 事件类型，Integer, 1: PUT, 2: UPDATE, 3: FINISH
-
-
-----------
-
-
 2. order: 订单详情，Object，参见 HTTP protocol
 
 ## 资产接口 （连接需认证）
@@ -253,44 +276,3 @@
 [{"BTC: {"available": "1.10000000","freeze": "9.90000000"}, "CNY": {}}]
 ```
 
-
-## 价格接口(ios/android扩展)
-
-**获取最新成交价**
-* method: `price-ex.query`
-* params:
-	* market: String, 市场名
-* result: 
-	* string, 价格
-	* string,涨跌状态("1":涨,"2":跌)
-	* string,今日最高
- 	* string,今日最低
- 	* string,今日涨幅
- 	* string,24H成交量
- 	* string,涨跌幅(相对于今开)
- 	
- 	result example:
- 	```json
- 	{ "error": null, "id": 1,"result": ["8000","1", "8001","7999", "-1.2%","B4,500"]}
- 	```
-**最新成交价订阅**
-* method: `price-ex.subscribe`
-* params: 市场列表
-
-
-**最新成交价推送**
-* method: `price-ex.update`
-* params:
-	* string:market
-	* string, 价格
-	* string,涨跌状态("1":涨,"2":跌)
-	* string,今日最高
- 	* string,今日最低
- 	* string,今日涨幅
- 	* string,24H成交量
-    * string,涨跌幅(相对于今开)
-	result example:
-	
- 	```json
- 	{ "error": null, "id": 1,"result": ["BTCCNY","8000","1", "8001","7999", "-1.2%","B4,500"]}
-  ```
