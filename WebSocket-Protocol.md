@@ -262,7 +262,7 @@
 * method: `asset.history`
 * params:
 1. asset: 资产名，可以为空
-2. business: 业务，可以为空
+2. business: 业务，可以为空，多个业务以 ',' 分割
 3. start_time: 起始时间，0 表示不限制，Integer
 4. end_time: 结束时间，0 表示不限制, Integer
 5. offset: 偏移位置，Integer
