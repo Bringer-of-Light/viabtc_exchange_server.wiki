@@ -101,7 +101,7 @@ Server 不做缓存，请调用方做好数据缓存
 6. taker_fee_rate: String, taker 费率
 7. maker_fee_rate: String, maker 费率
 8. source: String, 来源，最长不超过30个字节
-* result: success
+* result: 订单详情
 * error:
 10. balance not enough
 * example: 
@@ -119,7 +119,7 @@ params: [1, "BTCCNY", 1, "10", "8000", "0.002", "0.001"]
 4. amount: 数量或金额，String
 5. taker_fee_rate: taker 费率
 6. source: String, 来源，最长不超过30个字节
-* result: success
+* result: 订单详情
 * error:
 10. balance not enough
 * example:
@@ -134,7 +134,7 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 1. user_id: 用户ID
 2. market：市场
 3. order_id： 订单ID
-* result: success
+* result: 订单详情
 * error:
 10. order not found
 11. user not match
