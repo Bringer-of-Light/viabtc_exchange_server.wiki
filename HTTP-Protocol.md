@@ -300,7 +300,7 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 ```
 
 **用户成交历史**
-* method: `market.deals`
+* method: `market.user_deals`
 * params:
 1. user_id: 用户 ID，Integer
 2. market: 市场名，String
