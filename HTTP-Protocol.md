@@ -299,6 +299,37 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 }
 ```
 
+**用户成交历史**
+* method: `market.deals`
+* params:
+1. user_id: 用户 ID，Integer
+2. market: 市场名，String
+3. offset: 偏移量，Integer
+4. limit: 限制量，Integer
+* result:
+
+```
+"result": [
+    "offset":
+    "limit":
+    "total":
+    "records": [
+        {
+            "id": 成交ID
+            "time": 时间戳
+            "user": 用户ID
+            "side": 方向，1：卖单，2：买单
+            "role": 角色，1：Maker, 2: Taker
+            "amount": 数量
+            "price": 价格
+            "deal": 成交金额
+            "fee": 费用
+        }
+    ...
+    ]
+}
+```
+
 **KLine**
 * method: `market.kline`
 * params:
