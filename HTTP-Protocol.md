@@ -72,7 +72,6 @@ Server 不做缓存，请调用方做好数据缓存
 * result:
 ```
 {
-    "total":
     "offset":
     "limit":
     "records": [
@@ -152,7 +151,6 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 "result": {
     "offset":
     "limit":
-    "total":
     "records": [
         {
             "id": 成交ID
@@ -312,7 +310,6 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 "result": [
     "offset":
     "limit":
-    "total":
     "records": [
         {
             "id": 成交ID
