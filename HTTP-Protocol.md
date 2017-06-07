@@ -155,13 +155,14 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
     "total":
     "records": [
         {
+            "id": 成交ID
             "time": 时间戳
+            "user": 用户ID
+            "role": 角色，1：Maker, 2: Taker
             "amount": 数量
             "price": 价格
             "deal": 成交金额
             "fee": 费用
-            "deal_order_id": 对手交易 ID
-            "role": 角色，1：Maker, 2: Taker
         }
     ...
     ]
