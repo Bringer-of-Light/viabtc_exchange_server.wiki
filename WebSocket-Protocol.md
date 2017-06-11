@@ -29,6 +29,12 @@
 
 ## 系统接口
 
+**PING**
+* method: `server.ping`
+* params: 无
+* result: "pong"
+* example: `{"error": null, "result": "pong", "id": 1000}`
+
 **系统时间**
 * method: `server.time`
 * params: 无
