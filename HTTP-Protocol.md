@@ -159,6 +159,7 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
             "price": 价格
             "deal": 成交金额
             "fee": 费用
+            "deal_order_id": 对手交易ID
         }
     ...
     ]
