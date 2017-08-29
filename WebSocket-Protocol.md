@@ -215,6 +215,7 @@
 * params:
 1. clean: Boolean, true: 表示是完整的结果，false: 表示是上次返回更新的结果。
 2. 同 depth.query，只返回与上次结果不同的地方，asks 或 bids 可能不存在。amount == 0 表示删除。
+3. 市场名
 
 **取消订阅**
 * method: `depth.unsubscribe`
