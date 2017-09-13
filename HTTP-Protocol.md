@@ -253,6 +253,7 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 4. end_time: 结束时间，0 表示不限制, Integer
 5. offset: 偏移量，Integer
 6. limit: 限制量，Integer
+7. side: 方向，0不限，1卖单，2买单
 * result:
 
 **已成交订单详情**
