@@ -244,6 +244,7 @@
 3. end_time: 结束时间，0 表示不限制, Integer
 4. offset: 偏移量，Integer
 5. limit: 限制量，Integer
+6. side: 方向，0不限，1卖单，2买单
 
 **订单订阅**
 * method: `order.subscribe`
