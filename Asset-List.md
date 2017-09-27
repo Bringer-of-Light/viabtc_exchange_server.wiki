@@ -1,3 +1,0 @@
-* CNY
-* BTC
-* ETH
