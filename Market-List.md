@@ -1,3 +1,0 @@
-* BTCCNY
-* ETHCNY
-* ETHBTC
