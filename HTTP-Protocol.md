@@ -85,6 +85,14 @@
     ]
 ```
 
+**资产列表**
+* method: `asset.list`
+* params: 无
+
+**资产统计**
+* method：`asset.summary`
+* params: 资产列表，空返回所有资产
+
 ## 交易接口
 
 **下现价单**
@@ -387,3 +395,11 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
     "volume": 24小时成交量
 }
 ```
+
+**市场列表**
+* method: `market.list`
+* params: 无
+
+**市场统计**
+* method：`asset.summary`
+* params: 市场列表，空返回所有市场
