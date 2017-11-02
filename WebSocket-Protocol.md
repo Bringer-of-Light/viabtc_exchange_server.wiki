@@ -41,11 +41,18 @@
 * result: 时间戳，Integer
 * example: `{"error": null, "result": 1493285895, "id": 1000}`
 
-**身份认证**
+**身份认证 Web**
 * method: `server.auth`
 * params:
 1. token: String
 2. source: String, 来源，比如 "web", 客户端需要带上版本号，最长不超过30个字节
+
+**身份认证 Api**
+* method: `server.sign`
+* params:
+1. access_id: String
+2. authorization: String, 签名数据
+3. tonce: 时间戳，代表了从 Unix epoch 到当前时间所经过的毫秒数，tonce与服务器时间误差不能超过正负60秒
 
 ## 行情接口
 
