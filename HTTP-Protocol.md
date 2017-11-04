@@ -401,5 +401,5 @@ params: '[1, "BTCCNY", 1, "10","0.002"]'
 * params: 无
 
 **市场统计**
-* method：`asset.summary`
+* method：`market.summary`
 * params: 市场列表，空返回所有市场
