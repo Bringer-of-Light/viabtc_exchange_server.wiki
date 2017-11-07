@@ -1,25 +1,25 @@
-## 接口约定
+## API protocol
 
-接口使用基于Websocket协议的[JSON RPC](http://json-rpc.org/wiki/specification) 方案. 同一类型数据，重复订阅会取消前一次订阅。
+The API is based on [JSON RPC](http://json-rpc.org/wiki/specification) of Websocket protocol. Repeated subscription will be cancelled for the same data type.
 
 **Request**
-* method: 方法，String
-* params: 参数，Array
+* method: method，String
+* params: parameters，Array
 * id: Request id, Integer
 
 **Response**
-* result: Json 对象，null 表示失败
-* error: Json 对象，null 表示成功，非 null 表示失败
+* result: Json object，null for failure
+* error: Json object，null for success, non-null for failure
 1. code: error code
 2. message: error message
 * id: Request id, Integer
 
 **Notify**
-* method: 方法，String
-* params: 参数，Array
+* method: method，String
+* params: parameters，Array
 * id: Null
 
-通用 error code:
+General error code:
 * 1: invalid argument
 * 2: internal error
 * 3: service unavailable
@@ -27,176 +27,176 @@
 * 5: service timeout
 * 6: require authentication
 
-## 系统接口
+## System API
 
 **PING**
 * method: `server.ping`
-* params: 无
+* params: None
 * result: "pong"
 * example: `{"error": null, "result": "pong", "id": 1000}`
 
-**系统时间**
+**System time**
 * method: `server.time`
-* params: 无
-* result: 时间戳，Integer
+* params: none
+* result: timestamp，Integer
 * example: `{"error": null, "result": 1493285895, "id": 1000}`
 
-**身份认证 Web**
+**ID verification Web**
 * method: `server.auth`
 * params:
 1. token: String
-2. source: String, 来源，比如 "web", 客户端需要带上版本号，最长不超过30个字节
+2. source: String, source，e.g. "web", version number up to 30 bytes is required for applications
 
-**身份认证 Api**
+**ID verification Api**
 * method: `server.sign`
 * params:
 1. access_id: String
-2. authorization: String, 签名数据
-3. tonce: 时间戳，代表了从 Unix epoch 到当前时间所经过的毫秒数，tonce与服务器时间误差不能超过正负60秒
+2. authorization: String, sign data
+3. tonce: timestamp，for milliseconds spent from Unix epoch to current time，and error between tonce and server time can not exceed plus or minus 60s
 
-## 行情接口
+## Market API
 
-**行情查询**
+**Market inquiry**
 * method: `kline.query`
 * params: 
-1. market: 市场名
-2. start: 开始时间，Integer
-3. end: 结束时间, Integer
-4. interval: 周期秒数, Integer
+1. market: market name
+2. start: start time，Integer
+3. end: end time, Integer
+4. interval: interval, Integer
 * result:
 
 ```
 "result": [
     [
-        1492358400, 时间
-        "7000.00",  开盘
-        "8000.0",   收盘
-        "8100.00",  最高
-        "6800.00",  最低
-        "1000.00"   成交量
-        "123456.00" 成交额
-        "BTCCNY"    市场名
+        1492358400, time
+        "7000.00",  open
+        "8000.0",   close
+        "8100.00",  highest
+        "6800.00",  lowest
+        "1000.00"   volume
+        "123456.00" amount
+        "BTCCNY"    market name
     ]
     ...
 ]
 ```
 
-**行情订阅**
+**Market subscription**
 * method: `kline.subscribe`
 * params:
 1. market
 2. interval
 
-**行情推送**
+**Market notification**
 * method: `kline.update`
 * params:
 
 ```
 [
     [
-        1492358400, 时间
-        "7000.00",  开盘
-        "8000.0",   收盘
-        "8100.00",  最高
-        "6800.00",  最低
-        "1000.00"   成交量
-        "123456.00" 成交额
-        "BTCCNY"    市场名
+        1492358400, time
+        "7000.00",  open
+        "8000.0",   close
+        "8100.00",  highest
+        "6800.00",  lowest
+        "1000.00"   volume
+        "123456.00" amount
+        "BTCCNY"    market name
     ]
     ...
 ]
 ```
 
-**取消订阅**
+**Cancel subscription**
 * method: `kline.unsubscribe`
-* params: 无
+* params: none
 
-## 价格接口
+## Price API
 
-**获取最新成交价**
+**Acquire latest price**
 * method: `price.query`
 * params:
-1. market: String, 市场名
-* result: String, 价格
+1. market: String, market name
+* result: String, price
 
-**最新成交价订阅**
+**Latest price subscription**
 * method: `price.subscribe`
-* params: 市场列表
+* params: market list
 
-**最新成交价推送**
+**Latest market notification**
 * method: `price.update`
 * params:
 1. market: String
 2. price: String
 
-**取消订阅**
+**Cancel subscription**
 * method: `price.unsubscribe`
-* params: 无
+* params: none
 
-## 今日市场状态接口
+## Market status today API
 
-**获取今日市场状态**
+**Acquire market status today**
 * method: `today.query`
 * params:
-1. market: 市场名
+1. market: market
 * result: 
 
 ```
 {
-    "open": 今日开盘
-    "last": 最新价格
-    "high": 最高价格
-    "low":  最低价格
-    "deal": 24小时成交额
-    "volume": 24小时成交量
+    "open": open today
+    "last": latest price
+    "high": highest price
+    "low":  lowest price
+    "deal": 24H amount
+    "volume": 24H volume
 }
 ```
 
-**市场状态订阅**
+**Market status subscription**
 * method: `today.subscribe`
-* params: 市场列表
+* params: market list
 
-**市场状态推送**
+**Market status notification**
 * method: `today.update`
 * params:
 1. market:
-2. result: 同 query 
+2. result: same as query 
 
-**取消订阅**
+**Cancel subscription**
 * method: `today.unsubscribe`
-* params: 无
+* params: none
 
-## 成交接口
+## Deal API
 
-**获取最新成交列表**
+**Acquire latest executed list**
 * method: `deals.query`
 * params:
-1. market：市场
-2. limit：限制数量
-3. last_id: 上次返回结果的最大 ID
+1. market：market
+2. limit：amount limit
+3. last_id: largest ID of last returned result
 
-**最新成交列表订阅**
+**Latest order list subscription**
 * method: `deals.subscribe`
-* params: 市场列表
+* params: market list
 
-**最新成交列表更新**
+**Latest order list update**
 * method: `deals.update`
 * params: 
-1. 市场名
-2. 交易列表
+1. market name
+2. order list
 
-**取消订阅**
+**Cancel subscription**
 * method: `deals.unsubscribe`
-* params: 无
+* params: none
 
-## 深度接口
+## Depth API
 
-**深度查询**
+**Acquire depth**
 * method: `depth.query`
 * params:
-1. market：市场名
-2. limit: 数量限制，Integer
-3. interval: 间隔，String, 比如 "1" 表示间隔 1 个单位，"0" 表示无间隔
+1. market：market name
+2. limit: amount limit，Integer
+3. interval: interval，String, e.g. "1" for 1 unit interval, "0" for no interval
 
 ```
 "result": {
@@ -215,90 +215,90 @@
 }
 ```
 
-**深度订阅**
+**Depth subscription**
 * method: `depth.subscribe`
 * params:
 1. market
 2. limit
 3. interval
 
-**深度推送**
+**Depth notification**
 * method: `depth.update`
 * params:
-1. clean: Boolean, true: 表示是完整的结果，false: 表示是上次返回更新的结果。
-2. 同 depth.query，只返回与上次结果不同的地方，asks 或 bids 可能不存在。amount == 0 表示删除。
-3. 市场名
+1. clean: Boolean, true: complete result，false: last returned updated result
+2. Same as depth.query，only return what's different from last result, asks 或 bids may not exist. amount == 0 for delete
+3. market name
 
-**取消订阅**
+**Cancel subscription**
 * method: `depth.unsubscribe`
-* params: 无
+* params: none
 
-## 订单接口 （连接需认证）
+## Order API (Authentication required before connection)
 
-**未成交订单查询**
+**Unexecuted order inquiry**
 * method: `order.query`
 * params:
-1. market: 市场名，String
-2. offset: 偏移量，Integer
-3. limit: 限制量，Integer
-* result: 参见 HTTP protocol
+1. market: market name，String
+2. offset: offset，Integer
+3. limit: limit，Integer
+* result: see HTTP protocol
 
-**已成交订单查询**
+**Executed order inquiry**
 * method: `order.history`
 * params:
-1. market: 市场名，String
-2. start_time: 起始时间，0 表示不限制，Integer
-3. end_time: 结束时间，0 表示不限制, Integer
-4. offset: 偏移量，Integer
-5. limit: 限制量，Integer
-6. side: 方向，0不限，1卖单，2买单
+1. market: market name，String
+2. start_time: start time，0 for unlimited，Integer
+3. end_time: end time，0 for unlimited, Integer
+4. offset: offset，Integer
+5. limit: limit，Integer
+6. side: side，0 for unlimited，1 for sell，2 for buy
 
-**订单订阅**
+**Order subscription**
 * method: `order.subscribe`
-* params: 市场列表
+* params: market list
 
-**订单推送**
+**Order notification**
 * method: `order.update`
 * params:
-1. event: 事件类型，Integer, 1: PUT, 2: UPDATE, 3: FINISH
-2. order: 订单详情，Object，参见 HTTP protocol
+1. event: event type，Integer, 1: PUT, 2: UPDATE, 3: FINISH
+2. order: order detail，Object，see HTTP protocol
 
-**取消订阅**
+**Cancel subscription**
 * method: `order.unsubscribe`
-* params: 无
+* params: none
 
-## 资产接口 （连接需认证）
+## Asset API (Authentication required before connection)
 
-**资产查询**
+**Asset inquiry**
 * method: `asset.query`
-* params: 资产列表，为空表示查询所有
+* params: asset list, null for inquire all
 * result:
 
 ```
 {"BTC": {"available": "1.10000000","freeze": "9.90000000"}}
 ```
 
-**资产历史**
+**Asset history**
 * method: `asset.history`
 * params:
-1. asset: 资产名，可以为空
-2. business: 业务，可以为空，多个业务以 ',' 分割
-3. start_time: 起始时间，0 表示不限制，Integer
-4. end_time: 结束时间，0 表示不限制, Integer
-5. offset: 偏移位置，Integer
-6. limit: 数量限制，Integer
+1. asset: asset name, which can be null
+2. business: business，which can be null, use ',' to separate types
+3. start_time: start time, 0 for unlimited，Integer
+4. end_time: end time, 0 for unlimited, Integer
+5. offset: offset，Integer
+6. limit: amount limit，Integer
 
-**资产订阅**
+**Asset subscription**
 * method: `asset.subscribe`
-* params: 资产列表
+* params: asset list
 
-**资产推送**
+**Asset notification**
 * method: `asset.update`
 * params: 
 ```
 [{"BTC: {"available": "1.10000000","freeze": "9.90000000"}, "CNY": {}}]
 ```
 
-**取消订阅**
+**Cancel subscription**
 * method: `asset.unsubscribe`
-* params: 无
+* params: none
