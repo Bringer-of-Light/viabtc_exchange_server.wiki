@@ -1,7 +1,3 @@
-## Test Address
-
-`192.168.1.1:8080`
-
 ## API protocol
 The API is based on HTTP protocol [JSON RPC](http://json-rpc.org/), whose request method must be POST. Its URL is：/ and the Content-Type is：application/json
 
