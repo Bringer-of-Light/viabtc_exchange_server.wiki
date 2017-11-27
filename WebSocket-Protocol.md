@@ -133,30 +133,31 @@ General error code:
 * method: `price.unsubscribe`
 * params: none
 
-## Market status in last 24H API
+## Market status API
 
 **Acquire market status**
 * method: `status.query`
 * params:
 1. market: market
+2. period: cycle period，Integer, e.g. 86400 for last 24 hours
 * result: 
 
 ```
 {
-    "open": 24H open price
-    "last": 24H latest price
-    "high": 24H highest price
-    "low":  24H lowest price
-    "deal": 24H amount
-    "volume": 24H volume
+    "open": open price
+    "last": latest price
+    "high": highest price
+    "low":  lowest price
+    "deal": amount
+    "volume": volume
 }
 ```
 
-**Market status subscription**
+**Market 24H status subscription**
 * method: `status.subscribe`
 * params: market list
 
-**Market status notification**
+**Market 24H status notification**
 * method: `status.update`
 * params:
 1. market:
