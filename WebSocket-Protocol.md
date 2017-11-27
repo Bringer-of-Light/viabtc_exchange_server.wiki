@@ -136,7 +136,7 @@ General error code:
 ## Market status API
 
 **Acquire market status**
-* method: `status.query`
+* method: `state.query`
 * params:
 1. market: market
 2. period: cycle period，Integer, e.g. 86400 for last 24 hours
@@ -154,17 +154,17 @@ General error code:
 ```
 
 **Market 24H status subscription**
-* method: `status.subscribe`
+* method: `state.subscribe`
 * params: market list
 
 **Market 24H status notification**
-* method: `status.update`
+* method: `state.update`
 * params:
 1. market:
 2. result: same as query 
 
 **Cancel subscription**
-* method: `status.unsubscribe`
+* method: `state.unsubscribe`
 * params: none
 
 ## Market status in Today API
