@@ -166,6 +166,39 @@ General error code:
 * method: `status.unsubscribe`
 * params: none
 
+## Market status in Today API
+
+**Acquire Market today status**
+* method: `today.query`
+* params:
+1. market: market
+* result: 
+
+```
+{
+    "open": Today open price
+    "last": Today latest price
+    "high": Today highest price
+    "low":  Today lowest price
+    "deal": 24H amount
+    "volume": 24H volume
+}
+```
+
+**Market today status subscription**
+* method: `today.subscribe`
+* params: market list
+
+**Market Today status notification**
+* method: `today.update`
+* params:
+1. market:
+2. result: same as query 
+
+**Cancel subscription**
+* method: `today.unsubscribe`
+* params: none
+
 ## Deal API
 
 **Acquire latest executed list**
