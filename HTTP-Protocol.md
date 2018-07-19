@@ -42,7 +42,7 @@ General error code:
 "withdrawFreeze" will freeze amount "change" of user avaliable blance, "withdrawSuccess" will sub amount "change" of user freezed blance, "withdrawFail" will unfreeze amount "change" of user balance.
 
 4. business_id: business ID，Integer, but it will only succeed once with multiple operations of the same user_id, asset, business or business_id
-5. change: balance change，String, negative numbers for deduction (shoule never be negative when withdrawing).
+5. change: balance change，String, negative numbers for deduction (should never be negative when withdrawing).
 
 6. detail: Json object，attached information
 * result: "success"
