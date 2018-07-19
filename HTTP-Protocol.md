@@ -38,9 +38,12 @@ General error code:
 * params: 
 1. user_id: user ID，Integer
 2. asset: asset name，String
-3. business: business type，String
+3. business: business type，String, this string can be arbitrary except for 2 conditions: 1) length of string can not be longer than 31.  2)three specific business type was used when user withdrawing from system. "withdrawFreeze", "withdrawSuccess", and "withdrawFail". the change amount should not be negative.
+"withdrawFreeze" will freeze amount "change" of user avaliable blance, "withdrawSuccess" will sub amount "change" of user freezed blance, "withdrawFail" will unfreeze amount "change" of user balance.
+
 4. business_id: business ID，Integer, but it will only succeed once with multiple operations of the same user_id, asset, business or business_id
-5. change: balance change，String, negative numbers for deduction
+5. change: balance change，String, negative numbers for deduction (shoule never be negative when withdrawing).
+
 6. detail: Json object，attached information
 * result: "success"
 * error code:
