@@ -39,7 +39,7 @@ General error code:
 * params: 
 1. user_id: user ID，Integer
 2. asset: asset name，String
-3. business: business type，String, this string can be arbitrary except for 2 conditions: 1) length of string can not be longer than 31.  2)four specific business type was used when user withdrawing from system. "setFreeze", "setUnfreeze", "setAddFreeze", "setSubFreeze". the change amount should not be negative.
+3. business: business type，String, this string can be arbitrary except for 2 conditions: 1) length of string can not be longer than 31.  2)four specific business type are used when user withdrawing from system. "setFreeze", "setUnfreeze", "setAddFreeze", "setSubFreeze". the change amount should not be negative.
 "setFreeze" will freeze amount "change" of user avaliable blance, "setUnfreeze" will unfreeze amount "change" of user balance,  "setAddFreeze" will add amount "change" of user freezed blance, "setSubFreeze" will sub amount "change" of user freezed blance.
 
 4. business_id: business ID，Integer, but it will only succeed once with multiple operations of the same user_id, asset, business or business_id
