@@ -20,6 +20,20 @@ General error code:
 * 4: method not found
 * 5: service timeout
 
+**access**:
+All accesshttp  json rpc method doesn't start with "market." or "asset." need three more params "signature", "appkey", "timestamp" to check the client access. "market.user_deals" need access too.
+
+example:
+{"method":"balance.update","params":["put signature here", "put appkey here", put timestamp here, ..., any other params],id:123456987}
+
+timestamp: seconds since 1970-01-01
+appkey: which should match the appkey used in accesshttp config.json
+appsecret: which should match the appsecret used in accesshttp config.json and keep it private
+
+preSignParams: = ["put appkey here", put timestamp here, ..., any other params]
+signature: = base64(sha1(appsecret+preSignParams.toJsonString()))
+
+
 ## Asset API
 **Asset inquiry**
 * method: `balance.query`
